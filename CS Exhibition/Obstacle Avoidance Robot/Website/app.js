@@ -403,11 +403,16 @@ function viewAsset(assetId) {
   const asset = { ...rawAsset, file: resolveAssetPath(rawAsset.file) };
 
   const modal = document.getElementById('asset-modal');
+  const dialog = modal ? modal.querySelector('.modal-dialog') : null;
   const title = document.getElementById('modal-asset-title');
   const body = document.getElementById('modal-asset-body');
   const downloadBtn = document.getElementById('modal-download-btn');
 
   if (!modal || !body) return;
+
+  if (dialog) {
+    dialog.classList.toggle('modal-dialog--video', asset.id === 'demovideo');
+  }
 
   title.textContent = `${asset.displayName} (${asset.downloadName})`;
   downloadBtn.onclick = () => triggerDownload(asset.file, asset.downloadName);
@@ -436,8 +441,8 @@ function viewAsset(assetId) {
 
 function renderVideoAsset(asset, container) {
   container.innerHTML = `
-    <div style="text-align: center;">
-      <video controls playsinline autoplay style="max-width: 100%; max-height: 65vh; border-radius: 8px; border: 1px solid var(--border-strong); background: #000;">
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <video controls playsinline autoplay style="display: block; margin: 0 auto; max-width: 100%; max-height: 65vh; border-radius: 8px; border: 1px solid var(--border-strong); background: #000;">
         <source src="${asset.file}" type="video/mp4">
         Your browser does not support HTML5 video.
       </video>
@@ -538,7 +543,7 @@ function renderCodeAsset(asset, container) {
         container.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;">
             <span style="font-size: 13px; color: var(--muted); font-family: var(--font-mono);">${asset.downloadName}</span>
-            <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(text)}'))">Copy code</button>
+            <button class="btn btn-secondary btn-sm" onclick="copyCodeWithFeedback(this, '${encodeURIComponent(text)}')">Copy code</button>
           </div>
           <div class="code-wrapper">${formatCppSyntax(text)}</div>
         `;
@@ -648,7 +653,7 @@ void loop()
     </div>
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
       <span style="font-size: 13px; color: var(--muted); font-family: var(--font-mono);">${asset.downloadName}</span>
-      <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText(decodeURIComponent('${encodeURIComponent(verifiedCode)}'))">Copy code</button>
+      <button class="btn btn-secondary btn-sm" onclick="copyCodeWithFeedback(this, '${encodeURIComponent(verifiedCode)}')">Copy code</button>
     </div>
     <div class="code-wrapper">${formatCppSyntax(verifiedCode)}</div>
   `;
@@ -1286,10 +1291,33 @@ function checkUrlRouting() {
   }
 }
 
+function copyCodeWithFeedback(btn, encodedText) {
+  const text = decodeURIComponent(encodedText);
+  navigator.clipboard.writeText(text).then(() => {
+    const original = btn.dataset.originalText || btn.textContent;
+    btn.dataset.originalText = original;
+    btn.textContent = 'Copied!';
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => {
+      btn.textContent = original;
+    }, 2000);
+  });
+}
+
 function closeModal(modalId) {
   const modal = document.getElementById(modalId);
   if (modal) modal.classList.remove('open');
 }
+
+document.addEventListener('click', (e) => {
+  if (e.target.classList && e.target.classList.contains('modal-backdrop')) {
+    if (e.target.id === 'feedback-modal') {
+      closeFeedbackPanel();
+    } else if (e.target.id) {
+      closeModal(e.target.id);
+    }
+  }
+});
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -1340,5 +1368,6 @@ window.nextLightbox = nextLightbox;
 window.viewAsset = viewAsset;
 window.triggerDownload = triggerDownload;
 window.closeModal = closeModal;
+window.copyCodeWithFeedback = copyCodeWithFeedback;
 window.openFeedbackPanel = openFeedbackPanel;
 window.closeFeedbackPanel = closeFeedbackPanel;
