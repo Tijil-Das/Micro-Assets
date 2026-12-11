@@ -21,6 +21,7 @@ Rather than relying on vague prompts or loose conventions, each skill provides c
 |---|---|---|---|
 | **Website Design Rules** | UI/UX & Frontend | Comprehensive design standard and rules for AI agents building web interfaces. Eliminates generic AI design tropes ("AI tells") with strict token scales, typography, layout rhythm, and anti-pattern bans. | [`Website Design.md`](./Website%20Design.md) |
 | **Mobile App UI Rules** | Mobile UI/UX | Comprehensive Android & Material 3 (Jetpack Compose) UI/UX design rules for AI agents. Enforces project design briefs, token-only styling, 4dp grid spacing, banned "AI tells", platform polish, accessibility, and pre-delivery checklists. | [`Mobile App UI Rules.md`](./Mobile%20App%20UI%20Rules.md) |
+| **Desktop App UI Design** | Desktop UI/UX | Mandatory agent ruleset for desktop applications (Electron, Tauri, native, or desktop-class web). Covers the Ten Laws, user psychology, desktop affordances, keyboard-first workflows, and pre-flight/review checklists. | [`Desktop App UI Design.md`](./Desktop%20App%20UI%20Design.md) |
 
 ---
 
@@ -45,6 +46,14 @@ Rather than relying on vague prompts or loose conventions, each skill provides c
   - **4dp Grid, Color, Typography & Shape Tokens:** M3 tonal palettes, Roboto Flex / Figtree type scale, nested radius rule, and `ui/theme/` token-only implementation rules.
   - **States, Motion & Platform Polish:** Built-in loading/empty/error/offline states, spring physics ≤ 400 ms, edge-to-edge, predictive back, TalkBack accessibility, and adaptive window size classes.
   - **Pre-Delivery Checklist & Decision Log:** Mandatory squint/grayscale/robustness audit and persistent §20 decision log.
+
+### 🖥️ [Desktop App UI Design — Agent Ruleset](./Desktop%20App%20UI%20Design.md)
+- **Path:** [`Skills/Desktop App UI Design.md`](./Desktop%20App%20UI%20Design.md)
+- **Focus:** Making it structurally hard to ship an ugly, confusing, inconsistent, or broken desktop interface (Electron, Tauri, native, or desktop-class web apps).
+- **Key Sections Covered:**
+  - **The Ten Laws & User Psychology:** Clarity, one primary action, density as respect, keyboard-first workflows, data safety, and psychology-backed rules (Hick's, Fitts's, Jakob's, Doherty threshold).
+  - **Desktop Affordances:** Exploiting large canvases, resizable panes, right-click context menus, drag-and-drop, multi-select, and native OS conventions instead of stretched mobile layouts.
+  - **Pre-Flight & Review Checklists (§20 & §21):** Mandatory token-first pre-flight and multi-window-size screenshot verification before delivery.
 
 ---
 
